@@ -144,7 +144,7 @@ function cotizaciones(){
   if(h)I.push(()=>g(W('Hierro y litio','Iron and lithium','铁和锂','철과 리튬','Żelazo i lit'),h),...MI.map(x=>()=>q(x[k],cifra(h[x[0]][0],dec(h[x[0]][0]))+x[6],varia(...h[x[0]]))));
   if(e)I.push(()=>g(W('Energía','Energy','能源','에너지','Energia'),e),...EN_.map(x=>()=>q(x[k],cifra(e[x[0]][0],2)+ue(x),varia(...e[x[0]]))));
   if(f)I.push(()=>g(W('Flete marítimo','Sea freight','海运运费','해상 운임','Fracht morski'),f),()=>q(bdi,cifra(f.baltico[0],0)+pts,varia(...f.baltico)));
-  if(d)I.push(()=>g(W('Divisas','Currencies','外汇','환율','Waluty'),d),...DV.filter(x=>d[x[0]]).map(x=>()=>q(x[k],cam(x,d[x[0]][0])+uno(x[6]),cv(x,...d[x[0]]))));
+  if(d)I.push(...DV.filter(x=>d[x[0]]).map(x=>()=>q(x[k],cam(x,d[x[0]][0])+uno(x[6]),cv(x,...d[x[0]]))));
   $('cin').hidden=!I.length;if($('f-cotizaciones'))$('f-cotizaciones').hidden=!I.length;
   cinta(I,JSON.stringify([lg,C]));
   $('cre').hidden=!d;if(!$('tmet'))return;
