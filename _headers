@@ -1,0 +1,13 @@
+# Lo leen Cloudflare Pages y Netlify. Otros hostings lo ignoran.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+/a/*
+  Cache-Control: public, max-age=31536000, immutable
+/img/*
+  Cache-Control: public, max-age=2592000
+/letras/*
+  Cache-Control: public, max-age=31536000, immutable
