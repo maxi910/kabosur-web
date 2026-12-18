@@ -141,8 +141,7 @@ const CONT={am:W('América','Americas','美洲','아메리카','Ameryki'),eu:W('
 function rotulo(){const e=document.querySelector('.rb');if(e)e.textContent=marca?CONT[marca]:''}
 function anda(n){if(ult)tt=(tt+Math.min(60,n-ult))%VUELTA;ult=n;dibuja(pose(tt));cua=requestAnimationFrame(anda)}
 function mueve(){cancelAnimationFrame(cua);ult=0;if(!para)cua=requestAnimationFrame(anda);else dibuja(pose(tt))}
-function boton(){$('par').textContent=para?W('Poner en movimiento','Start motion','开始动画','움직임 다시 시작','Wznów ruch'):W('Detener el movimiento','Stop motion','停止动画','움직임 멈추기','Zatrzymaj ruch');document.documentElement.classList.toggle('quieto',para)}
-$('par').onclick=()=>{para=!para;boton();mueve();corre()};
+function boton(){document.documentElement.classList.toggle('quieto',para)}
 function ajusta(){
   const h=document.querySelector('.cor h1');if(!h)return;h.style.fontSize='';if(!h.clientWidth)return;
   for(let i=0;i<3;i++){const w=Math.max(...[...h.children].map(e=>{const g=document.createRange();g.selectNodeContents(e);return g.getBoundingClientRect().width}));if(w<=h.clientWidth)break;h.style.fontSize=parseFloat(h.style.fontSize||getComputedStyle(h).fontSize)*h.clientWidth/w*.985+'px'}
