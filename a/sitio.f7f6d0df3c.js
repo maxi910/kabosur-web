@@ -1,7 +1,7 @@
 const DATOS={
   telefonos:["7365 5035 9 65+","886 275 575 84+"],   
   correo:"moc.rusobak@adirp.m",
-  analitica:"",   
+  analitica:"G-QV5FXW404F",   
   sociedades:[
     {nombre:"KABOSUR SpA",registro:"RUT",numero:"78.579.715-9",calle:"San Sebastián 2750, oficina 603",ciudad:["Las Condes, Santiago, Chile","Las Condes, Santiago, Chile"]}
   ],
@@ -242,7 +242,7 @@ idioma();destino(true);
   const ck=$('ck'),CL='kabosur-cookies',lee=()=>{try{return localStorage.getItem(CL)}catch(e){return null}},pon=v=>{try{localStorage.setItem(CL,v)}catch(e){}};
   const id=DATOS.analitica.trim(),hay=/^G-[A-Z0-9]{4,}$/.test(id)||enClaude;
   function mide(){
-    if(!/^G-[A-Z0-9]{4,}$/.test(id)||window.gtag)return;
+    if(!/^G-[A-Z0-9]{4,}$/.test(id)||window.gtag||enClaude)return;   
     window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
     gtag('js',new Date());gtag('config',id);
     const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);document.head.append(s);
@@ -252,6 +252,7 @@ idioma();destino(true);
   $('ck-si').onclick=()=>{pon('si');ck.hidden=true;mide()};
   $('ck-no').onclick=()=>{const antes=lee();pon('no');ck.hidden=true;borra();if(antes==='si'&&window.gtag)location.reload()};
   A('.ckb,.ckb2',b=>b.onclick=abre);
+  document.addEventListener('click',e=>{if(!window.gtag)return;const a=e.target.closest('a[href^="https://wa.me/"],a[href^="mailto:"],#cop');if(!a)return;gtag('event','generate_lead',{method:a.id==='cop'?'copiar':a.href.startsWith('mailto:')?'correo':'whatsapp',pagina:aqui})});
   const v=lee();if(v==='si')mide();else if(v!=='no'&&hay)ck.hidden=false;
 }
 }
