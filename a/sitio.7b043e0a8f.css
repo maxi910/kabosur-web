@@ -190,14 +190,14 @@ svg,img{display:block}
 #v-tecnologia .pg{background:var(--noche)}
 .pg.cm .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px clamp(32px,5vw,80px);align-items:center}
 .fot{position:absolute;right:0;top:0;width:48%;height:100%;object-fit:cover}
-.usa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));color:#fff}
+.usa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));color:#fff}
 .usa>div{padding:clamp(44px,6vw,88px) var(--m)}
 .usa>div:first-child{background:var(--medio);padding-left:max(var(--m),calc((100vw - 1440px)/2 + 56px))}
-.usa>div:last-child{background:var(--mina);padding-left:clamp(20px,5vw,72px)}
+.usa>div:nth-child(2){background:var(--noche);padding-left:clamp(20px,4vw,56px)}.usa>div:last-child{background:var(--mina);padding-left:clamp(20px,4vw,56px)}.usa h2{font-size:clamp(26px,2.6vw,36px)}
 .usa p{margin-top:14px;font-size:19px}
 .usa img{display:block;width:100%;height:clamp(200px,25vw,390px);object-fit:cover;margin-bottom:clamp(24px,3vw,40px)}
 @media(max-width:860px){.pg.cm{flex-direction:column}.pg.cm .in{grid-template-columns:minmax(0,1fr)}.fot{position:static;width:100%;height:clamp(220px,56vw,380px)}}
-@media(max-width:700px){.usa{grid-template-columns:minmax(0,1fr)}.usa>div:last-child{padding-left:var(--m)}}
+@media(max-width:860px){.usa{grid-template-columns:minmax(0,1fr)}.usa>div:nth-child(n){padding-left:var(--m)}}
 
 
 .ctz{background:var(--niebla)}
@@ -255,6 +255,7 @@ input[aria-invalid=true]{border-color:#A1371B;box-shadow:inset 0 0 0 1.5px #A137
 @media(max-width:420px){.lado .bts:not(.otr){grid-template-columns:1fr}.lado .bt{font-size:16px}}
 @media(max-width:860px){.con{grid-template-columns:minmax(0,1fr)}.con form{padding-right:0}.lado{margin-inline:calc(0px - var(--m))}.lado .bts .bt{flex:1 1 auto}}
 @media(max-width:560px){.fila{grid-template-columns:minmax(0,1fr)}}
+.hec{margin-top:22px;padding-top:18px;border-top:1px solid #ffffff38;color:var(--palido);max-width:52ch}
 .leg2 .in{max-width:860px}
 .leg2 h2{font-size:clamp(24px,2.4vw,30px);margin-top:40px}.leg2 p{margin-top:12px;color:var(--gris)}.leg2 h1{font-size:clamp(36px,4.6vw,60px)}
 .leg2 .fe{margin-top:18px;font-size:15px}.leg2 .lis{margin-top:12px;display:grid;gap:10px;color:var(--gris)}.leg2 .lis li{position:relative;padding-left:22px;max-width:62ch}.leg2 .lis li::before{content:"";position:absolute;left:0;top:.72em;width:10px;height:2px;background:var(--vivo)}
