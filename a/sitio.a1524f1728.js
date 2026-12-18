@@ -3,7 +3,7 @@ const DATOS={
   correo:"moc.rusobak@ofni",
   analitica:"G-QV5FXW404F",   
   sociedades:[
-    {nombre:"KABOSUR SpA",registro:"RUT",numero:"78.579.715-9",calle:"San Sebastián 2750, oficina 603",ciudad:["Las Condes, Santiago, Chile","Las Condes, Santiago, Chile"]}
+    {nombre:"KABOSUR SpA",registro:"RUT",numero:"78.579.715-9",calle:"",ciudad:["Las Condes, Santiago, Chile","Las Condes, Santiago, Chile"]}
   ],
   licencias:{metales:false,preciosos:false,minerales:false,energia:false,flete:false}   
 };
@@ -18,7 +18,7 @@ const rotmen=()=>men.textContent=cab.classList.contains('abre')?W('Cerrar','Clos
 const cierra=()=>{cab.classList.remove('abre');men.setAttribute('aria-expanded','false');document.documentElement.style.overflow='';rotmen()};
 function titulo(){
   if(aqui==='inicio')ajusta();
-  $('leg').textContent='© 2026 '+(['inicio','empresa','privacidad','terminos'].includes(aqui)?DATOS.sociedades.map(x=>[x.nombre,x.registro+' '+x.numero,x.calle,x.ciudad[ix()]].join(', ')).join('. '):'KABOSUR');
+  $('leg').textContent='© 2026 '+(['inicio','empresa','privacidad','terminos'].includes(aqui)?DATOS.sociedades.map(x=>[x.nombre,x.registro+' '+x.numero,x.calle,x.ciudad[ix()]].filter(Boolean).join(', ')).join('. '):'KABOSUR');
 }
 function destino(ini){
   const h=decodeURIComponent(location.hash.slice(1));if(!h)return;
