@@ -218,13 +218,9 @@ svg,img{display:block}
 .pap2-c h2{font-size:clamp(30px,3vw,42px);line-height:1.1}
 .pap2-c p{margin-top:16px;color:var(--gris);font-size:18px}
 .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,3vw,44px)}
-.tres article{display:grid;grid-template-rows:subgrid;grid-row:span 5;border-top:2px solid var(--noche);padding-top:22px}
+.tres article{display:grid;grid-template-rows:subgrid;grid-row:span 2;border-top:2px solid var(--noche);padding-top:22px}
 .tres h3{font:600 clamp(22px,1.9vw,27px)/1.2 var(--serif)}
-.tres h3+p{margin-top:12px;color:var(--gris);font-size:16px}
-.tres dl{display:contents}.tres dl div:first-child{margin-top:20px;border-top:1px solid #C3CFD1}
-.tres dl div{padding:14px 0;border-bottom:1px solid #C3CFD1}
-.tres dt{font-weight:600;font-size:14px;color:var(--noche)}
-.tres dd{margin:4px 0 0;font-size:16px;color:var(--gris)}
+.tres h3+p{margin-top:12px;color:var(--gris);font-size:17px;max-width:34ch}
 @media(max-width:1000px){.pap2 .in{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.tres{grid-template-columns:minmax(0,1fr);row-gap:40px}.tres article{grid-row:auto;display:block}}
 
