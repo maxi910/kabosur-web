@@ -173,9 +173,8 @@ svg,img{display:block}
 .pg .in{position:relative;z-index:1;padding-block:clamp(44px,7vw,96px)}
 .pg .lead{margin-top:24px;max-width:27em}
 .pg h1+.lead{color:#E6EEEF}
-.ilu{position:absolute;right:0;width:min(58vw,860px);height:88%}
-#v-agricultura .pg{background:var(--medio)}#v-agricultura .ilu{bottom:0}
-#v-mineria .pg{background:var(--mina)}#v-mineria .ilu{top:0;height:92%}
+#v-agricultura .pg{background:var(--medio)}
+#v-mineria .pg{background:var(--mina)}
 .fam{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding-top:9px}
 .fi{position:relative;height:clamp(230px,27vw,430px);overflow:hidden;background:var(--hondo);display:flex;align-items:flex-end}
 .fi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -184,7 +183,7 @@ svg,img{display:block}
 #v-mineria .fam{background:var(--noche)}
 #v-mineria .fi h2{background:var(--noche);color:#fff}
 #v-mineria .fa p{color:var(--palido)}
-@media(max-width:760px){.pg{min-height:0}.pg.il .in{padding-bottom:330px}.ilu{width:100%;height:300px}#v-mineria .ilu{height:280px;top:auto;bottom:0;transform:none}.fam{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.pg{min-height:0}.fam{grid-template-columns:minmax(0,1fr)}}
 
 
 #v-tecnologia .pg{background:var(--noche)}
