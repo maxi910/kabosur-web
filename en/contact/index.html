@@ -5,14 +5,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://open.er-api.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact | KABOSUR</title>
-<meta name="description" content="Tell us about your deal: product, quantity, origin and destination. Write to us by WhatsApp or email.">
+<meta name="description" content="Tell us what you need, in your own words, and send it by WhatsApp or email.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://www.kabosur.com/en/contact/">
 <link rel="alternate" hreflang="es" href="https://www.kabosur.com/es/contacto/"><link rel="alternate" hreflang="en" href="https://www.kabosur.com/en/contact/"><link rel="alternate" hreflang="zh-Hans" href="https://www.kabosur.com/zh/contact/"><link rel="alternate" hreflang="ko" href="https://www.kabosur.com/ko/contact/"><link rel="alternate" hreflang="pl" href="https://www.kabosur.com/pl/kontakt/"><link rel="alternate" hreflang="x-default" href="https://www.kabosur.com/en/contact/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KABOSUR">
 <meta property="og:title" content="Contact | KABOSUR">
-<meta property="og:description" content="Tell us about your deal: product, quantity, origin and destination. Write to us by WhatsApp or email.">
+<meta property="og:description" content="Tell us what you need, in your own words, and send it by WhatsApp or email.">
 <meta property="og:url" content="https://www.kabosur.com/en/contact/">
 <meta property="og:image" content="https://www.kabosur.com/img/compartir.jpg">
 <meta property="og:image:width" content="1200">
@@ -27,8 +27,8 @@
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preload" href="../../letras/besley.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../letras/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../a/sitio.7b043e0a8f.css">
-<script defer src="../../a/sitio.72c57d3ca8.js"></script>
+<link rel="stylesheet" href="../../a/sitio.a5e1e9a9c5.css">
+<script defer src="../../a/sitio.152c0cb607.js"></script>
 </head>
 <body data-v="contacto">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -55,24 +55,14 @@
 <!-- INICIO -->
 <section class="v ya" id="v-contacto"><div class="in con">
  <form id="f" autocomplete="off" novalidate>
-  <h1 tabindex="-1">Tell us about your deal</h1>
-  <p>Fill in what you know. The message writes itself and you send it by WhatsApp or email.</p>
-  <div style="display:grid;gap:24px">
-   <fieldset><legend>You want to</legend><div class="par"><input type="radio" name="q" id="op-vender" value="v" checked><label for="op-vender">Sell</label><input type="radio" name="q" id="op-comprar" value="c"><label for="op-comprar">Buy</label><input type="radio" name="q" id="op-tecnologia" value="t"><label for="op-tecnologia">Be represented</label></div></fieldset>
-   <fieldset><legend>Sector</legend><div class="par"><input type="radio" name="s" id="op-agricultura" value="a" checked><label for="op-agricultura">Agriculture</label><input type="radio" name="s" id="op-mineria" value="m"><label for="op-mineria">Mining</label></div></fieldset>
-   <div class="fila">
-    <div><label for="f-producto">Product<span class="ob">(required)</span></label><input type="text" id="f-producto" maxlength="80" required aria-required="true" aria-describedby="e-producto" placeholder="Name and grade"><p class="err" id="e-producto" hidden></p></div>
-    <div><label for="f-cantidad">Quantity</label><input type="text" id="f-cantidad" maxlength="60" placeholder="Tonnes or containers"></div>
-    <div><label for="f-origen">Origin</label><input type="text" id="f-origen" maxlength="60" list="lug" placeholder="City or port"></div>
-    <div><label for="f-destino">Destination</label><input type="text" id="f-destino" maxlength="60" list="lug" aria-describedby="e-destino" placeholder="City or port"><p class="err" id="e-destino" hidden></p></div>
-   </div><datalist id="lug"></datalist>
-  </div>
+  <h1 tabindex="-1">Write to us</h1>
+  <p>What you need, however you want to put it. Send it by WhatsApp or email.</p>
+  <label for="f-msj">Your message</label>
+  <textarea id="f-msj" rows="8" maxlength="1500" required aria-required="true" aria-describedby="e-msj" placeholder="For example: I need four containers of lemons for Rotterdam in March."></textarea>
+  <p class="err" id="e-msj" hidden></p>
  </form>
  <div class="lado osc"><div>
-  <svg class="agu" id="agu" viewBox="0 0 200 200" aria-hidden="true"><g id="agf" transform="rotate(20 100 100)"><use href="#so"></use></g></svg>
-  <p class="rum" id="rum" aria-live="polite"></p>
-  <p class="msj" id="msj"></p>
-  <p class="avi" id="avi" role="alert" hidden></p>
+  <svg class="agu" viewBox="0 0 200 200" aria-hidden="true"><g class="giro" data-c="100 100"><use href="#so"></use></g></svg>
   <p class="env">Send by WhatsApp</p><div class="bts" id="env"></div>
   <div class="bts otr"><a class="bt li" id="emc">Send by email</a><button class="bt li" id="cop" type="button">Copy message</button></div>
  </div></div>

@@ -9,12 +9,9 @@ const DATOS={
 };
 {
 const vuelta=s=>[...s].reverse().join('');DATOS.telefonos=DATOS.telefonos.map(vuelta);DATOS.correo=vuelta(DATOS.correo);
-const L=[["Valparaíso","Valparaiso",-33.04,-71.63],["San Antonio","San Antonio",-33.59,-71.61],["Antofagasta","Antofagasta",-23.65,-70.4],["Iquique","Iquique",-20.2,-70.15],["Callao","Callao",-12.05,-77.15],["Guayaquil","Guayaquil",-2.28,-79.91],["Buenaventura","Buenaventura",3.88,-77.03],["Cartagena de Indias","Cartagena",10.4,-75.53],["Ciudad de Panamá","Panama City",8.97,-79.55],["Manzanillo","Manzanillo",19.06,-104.31],["Veracruz","Veracruz",19.2,-96.13],["Santos","Santos",-23.96,-46.31],["Paranaguá","Paranagua",-25.5,-48.51],["Asunción","Asuncion",-25.29,-57.63],["Montevideo","Montevideo",-34.9,-56.21],["Buenos Aires","Buenos Aires",-34.6,-58.37],["Rosario","Rosario",-32.95,-60.64],["Houston","Houston",29.73,-95.02],["Nueva York","New York",40.67,-74.04],["Los Ángeles","Los Angeles",33.74,-118.26],["Róterdam","Rotterdam",51.95,4.14],["Amberes","Antwerp",51.27,4.34],["Hamburgo","Hamburg",53.54,9.97],["Gdańsk","Gdansk",54.37,18.66],["Gdynia","Gdynia",54.53,18.55],["Varsovia","Warsaw",52.23,21.01],["Valencia","Valencia",39.45,-.32],["Algeciras","Algeciras",36.13,-5.44],["Barcelona","Barcelona",41.35,2.16],["Marsella","Marseille",43.31,5.36],["Génova","Genoa",44.4,8.92],["Constanza","Constanta",44.17,28.65],["Estambul","Istanbul",41.01,28.98],["Alejandría","Alexandria",31.19,29.87],["Casablanca","Casablanca",33.6,-7.62],["Abiyán","Abidjan",5.3,-4.01],["Lagos","Lagos",6.44,3.39],["Durban","Durban",-29.87,31.03],["Mombasa","Mombasa",-4.05,39.67],["Dubái","Dubai",25.01,55.06],["Yeda","Jeddah",21.48,39.17],["Bombay","Mumbai",18.95,72.95],["Colombo","Colombo",6.95,79.85],["Singapur","Singapore",1.26,103.84],["Yakarta","Jakarta",-6.1,106.88],["Ciudad Ho Chi Minh","Ho Chi Minh City",10.77,106.79],["Hong Kong","Hong Kong",22.3,114.17],["Shanghái","Shanghai",31.23,121.47],["Ningbo","Ningbo",29.87,121.55],["Qingdao","Qingdao",36.07,120.38],["Busan","Busan",35.1,129.04],["Tokio","Tokyo",35.62,139.77],["Fremantle","Fremantle",-32.05,115.74],["Melbourne","Melbourne",-37.83,144.92],["Sídney","Sydney",-33.86,151.2],["Auckland","Auckland",-36.84,174.77]];
 const $=i=>document.getElementById(i),A=(s,f)=>document.querySelectorAll(s).forEach(f);
 const ES={},par=(e,f)=>e.dataset.a.split(' ').forEach(x=>{const[a,k]=x.split(':');f(a,k)});
 A('[data-i]',e=>ES[e.dataset.i]=e.textContent);A('[data-a]',e=>par(e,(a,k)=>ES[k]=e.getAttribute(a)));
-const pl=s=>s.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const bus=s=>{const q=pl(s);return q&&L.find(l=>pl(l[0])===q||pl(l[1])===q)};
 let lg=document.documentElement.dataset.lg||'es',en=lg==='en';const LG=['es','en','zh','ko','pl'],LOC={es:'es-ES',en:'en-GB',zh:'zh-CN',ko:'ko-KR',pl:'pl-PL'},NOM={es:['ES','Español'],en:['EN','English'],zh:['中文','中文'],ko:['한국어','한국어'],pl:['PL','Polski']},W=(...a)=>a[LG.indexOf(lg)],ix=()=>lg==='es'?0:1,TX=()=>ES,RAIZ=document.documentElement.dataset.raiz||'';
 const aqui=document.body.dataset.v||'inicio',cab=document.querySelector('.cab'),men=document.querySelector('.men');
 const rotmen=()=>men.textContent=cab.classList.contains('abre')?W('Cerrar','Close','关闭','닫기','Zamknij'):W('Menú','Menu','菜单','메뉴','Menu');
@@ -26,58 +23,17 @@ function titulo(){
 function destino(ini){
   const h=decodeURIComponent(location.hash.slice(1));if(!h)return;
   if(h==='contenido'){$('contenido').focus();return}
-  const o=$('op-'+h);if(o&&o.type==='radio'){o.checked=true;if($('f'))pinta();return}
   const d=$('f-'+h);if(d&&d.tagName!=='INPUT')d.scrollIntoView({behavior:ini||quieto.matches?'instant':'smooth',block:'start'});
 }
 addEventListener('hashchange',()=>destino());
 men.onclick=()=>{const s=cab.classList.toggle('abre');men.setAttribute('aria-expanded',s);document.documentElement.style.overflow=s?'hidden':'';rotmen()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&cab.classList.contains('abre')){cierra();men.focus()}});
 const quieto=matchMedia('(prefers-reduced-motion:reduce)');
-function girar(e,x,y,a,ms=1900){
-  const de=e.a??a,f=de+((a-de)%360+540)%360-180,pon=v=>{e.a=v;e.setAttribute('transform',`rotate(${v.toFixed(2)} ${x} ${y})`)};
-  cancelAnimationFrame(e.r);if(quieto.matches||Math.abs(f-de)<.1)return pon(f);
-  const t0=performance.now(),k=n=>{const t=Math.min(1,(n-t0)/ms);pon(t<1?f+(de-f)*Math.exp(-5.2*t)*Math.cos(11*t)*(1-t):f);if(t<1)e.r=requestAnimationFrame(k)};
-  e.r=requestAnimationFrame(k);
-}
 const wa=(n,t)=>'https://wa.me/'+n.replace(/\D/g,'')+'?text='+encodeURIComponent(t),corr=t=>'mailto:'+DATOS.correo+'?subject='+encodeURIComponent(W('Una operación con KABOSUR','A deal with KABOSUR','与 KABOSUR 的一笔交易','KABOSUR와의 거래','Transakcja z KABOSUR'))+'&body='+encodeURIComponent(t);
 const tel=(n,c,t)=>{const a=document.createElement('a');a.className=c;a.textContent=n.replace(/ /g,'\u00a0');a.href=wa(n,t);a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','WhatsApp '+n);return a};
-const v=i=>$(i).value.trim().replace(/[.\s]+$/,'');
-function mensaje(){
-  const te=$('op-tecnologia').checked,ve=$('op-vender').checked,ag=$('op-agricultura').checked,p=v('f-producto'),c=v('f-cantidad'),l=i=>(bus($(i).value)||[])[ix()]||v(i),o=l('f-origen'),d=l('f-destino');
-  if(lg==='en'){
-    let t=te?'Hello. I make '+(p||'technology')+' for '+(ag?'agriculture':'mining')+' and I am looking for someone to represent it':'Hello. I want to '+(ve?'sell':'buy')+' '+(p||(ag?'an agricultural product':'a mineral'));
-    if(c)t+=', '+c;if(o)t+=', from '+o;if(d)t+=(o?' to ':te?', in ':', delivered to ')+d;
-    return t+'. Can we talk?';
-  }
-  if(lg==='es'){
-    let t=te?'Buenos días. Fabrico '+(p||'tecnología')+' para '+(ag?'la agricultura':'la minería')+' y busco quien la represente':'Buenos días. Quiero '+(ve?'vender':'comprar')+' '+(p||(ag?'un producto agrícola':'un mineral'));
-    if(c)t+=', '+c;if(o)t+=', con origen en '+o;if(d)t+=(o?' y destino en ':', con destino en ')+d;
-    return t+'. ¿Podemos hablar?';
-  }
-  const F={
-    zh:[te?'您好。我生产用于'+(ag?'农业':'矿业')+'的'+(p||'技术')+'，正在寻找代理。':'您好。我想'+(ve?'出售':'购买')+(p||(ag?'农产品':'矿产品'))+'。','数量：','起运地：',te?'目标市场：':'目的地：','，','。','我们可以谈谈吗？'],
-    ko:[te?'안녕하세요. '+(ag?'농업':'광업')+'용 '+(p||'기술')+' 제조사이며 대리인을 찾고 있습니다.':'안녕하세요. '+(p||(ag?'농산물':'광물'))+' '+(ve?'판매':'구매')+'를 원합니다.','수량: ','출발지: ',te?'목표 시장: ':'도착지: ',', ','. ','이야기 나눌 수 있을까요?'],
-    pl:[te?'Dzień dobry. Produkuję '+(p||'technologię')+' dla '+(ag?'rolnictwa':'górnictwa')+' i szukam przedstawiciela.':'Dzień dobry. Chcę '+(ve?'sprzedać':'kupić')+' '+(p||(ag?'produkt rolny':'minerał'))+'.','ilość: ','pochodzenie: ',te?'rynek: ':'miejsce docelowe: ',', ','. ','Czy możemy porozmawiać?']}[lg];
-  const x=[c&&F[1]+c,o&&F[2]+o,d&&F[3]+d].filter(Boolean),sp=lg==='zh'?'':' ';
-  let s=x.join(F[4]);if(lg==='pl'&&s)s=s[0].toUpperCase()+s.slice(1);
-  return F[0]+(s?sp+s+(lg==='zh'?'。':'.'):'')+sp+F[6];
-}
-function pinta(){
-  const t=mensaje(),a=bus($('f-origen').value),b=bus($('f-destino').value);
-  $('msj').textContent=t;$('env').replaceChildren(...DATOS.telefonos.map(n=>tel(n,'bt',t)));$('emc').href=corr(t);
-  const r=$('rum');r.textContent='';let g=20;
-  if(a&&b&&a!==b){
-    const R=Math.PI/180,x=a[2]*R,y=b[2]*R,z=(b[3]-a[3])*R;
-    g=(Math.atan2(Math.sin(z)*Math.cos(y),Math.cos(x)*Math.sin(y)-Math.sin(x)*Math.cos(y)*Math.cos(z))/R+360)%360;
-    const km=6371*Math.acos(Math.min(1,Math.sin(x)*Math.sin(y)+Math.cos(x)*Math.cos(y)*Math.cos(z))),n=Math.round(km/10)*10;
-    const h=document.createElement('b');h.textContent=W('De '+a[0]+' a '+b[0],a[1]+' to '+b[1],'从 '+a[1]+' 到 '+b[1],a[1]+' → '+b[1],a[1]+' – '+b[1]);
-    const s=n.toLocaleString(LOC[lg],{useGrouping:'always'}),G=Math.round(g);
-    r.append(h,W(`Rumbo ${G}°, ${s} km en línea recta`,`Bearing ${G}°, ${s} km in a straight line`,`方位 ${G}°，直线距离 ${s} 公里`,`방위 ${G}°, 직선거리 ${s} km`,`Kurs ${G}°, ${s} km w linii prostej`));
-  }else r.textContent=W('Escriba un puerto de origen y otro de destino, y la aguja gira hacia donde va la carga.','Enter an origin and a destination port and the needle turns to where the cargo is going.','输入起运港和目的港，指针就会转向货物前往的方向。','출발 항구와 도착 항구를 입력하면 바늘이 화물이 가는 방향으로 돌아갑니다.','Wpisz port nadania i port docelowy, a igła obróci się w stronę, w którą płynie ładunek.');
-  {const e=$('agf');e.a??=20;girar(e,100,100,g)}
-}
+const lim=s=>s.replace(/[\u0000-\u0009\u000b-\u001f\u007f<>]/g,' ').replace(/[ \t]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+function pinta(){const t=lim($('f-msj').value);$('env').replaceChildren(...DATOS.telefonos.map(n=>tel(n,'bt',t)));$('emc').href=corr(t)}
 function idioma(){
-  const lug=$('lug');if(lug)lug.replaceChildren(...L.map(x=>{const o=document.createElement('option');o.value=x[ix()];return o}));
   const sal=W('Buenos días. Quiero hablar con KABOSUR sobre una operación.','Hello. I would like to talk to KABOSUR about a deal.','您好。我想和 KABOSUR 谈一笔交易。','안녕하세요. KABOSUR와 거래에 대해 이야기하고 싶습니다.','Dzień dobry. Chcę porozmawiać z KABOSUR o transakcji.');
   A('.tel',e=>e.replaceChildren(...DATOS.telefonos.map(n=>{const l=document.createElement('li');l.append(tel(n,'',sal));return l})));A('.mai',e=>{e.textContent=DATOS.correo;e.href=corr(sal)});
   ajusta();boton();rotulo();reloj();cotizaciones();titulo();rotmen();rotvid();if($('f'))pinta();
@@ -89,25 +45,18 @@ idl.addEventListener('keydown',e=>{const b=[...idl.querySelectorAll('a')],k=b.in
   if(e.key==='Escape'){cierraId();idb.focus()}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();b[(k+(e.key==='ArrowDown'?1:b.length-1))%b.length].focus()}else if(e.key==='Tab')cierraId()});
 A('.idl a',b=>b.addEventListener('click',()=>{try{localStorage.setItem('kabosur-idioma',b.dataset.l)}catch(e){}}));
 if($('f')){
-  const lim=s=>s.replace(/[\u0000-\u001f\u007f<>]/g,' ').replace(/\s+/g,' ').trim();
-  const marca_=(i,m)=>{const c=$(i),e=$('e-'+i.slice(2));c.setAttribute('aria-invalid',m?'true':'false');if(e){e.textContent=m||'';e.hidden=!m}};
   function valida(){
-    for(const i of['f-producto','f-cantidad','f-origen','f-destino']){const c=$(i),x=lim(c.value);if(x!==c.value.trim())c.value=x}
-    const p=$('f-producto').value,o=$('f-origen').value,d=$('f-destino').value,a=bus(o),b=bus(d),malos=[];
-    const mp=p.length<2?W('Escriba qué producto quiere comprar, vender o representar.','Enter the product you want to buy, sell or have represented.','请填写您想买、卖或代理的产品。','사고팔거나 대리를 맡기려는 제품을 입력하세요.','Wpisz produkt, który chcesz kupić, sprzedać lub powierzyć do reprezentacji.'):'';
-    const md=o&&d&&(a&&b?a===b:pl(o)===pl(d))?W('El destino no puede ser igual al origen.','The destination cannot be the same as the origin.','目的地不能与起运地相同。','도착지는 출발지와 같을 수 없습니다.','Miejsce docelowe nie może być takie samo jak pochodzenie.'):'';
-    marca_('f-producto',mp);marca_('f-destino',md);if(mp)malos.push('f-producto');if(md)malos.push('f-destino');
-    const av=$('avi');av.hidden=!malos.length;av.textContent=malos.length?W('Falta completar el formulario antes de enviar.','The form needs completing before you send.','发送前请先完成表格。','보내기 전에 양식을 완성하세요.','Uzupełnij formularz przed wysłaniem.'):'';
-    return malos;
+    const c=$('f-msj'),m=lim(c.value).length<2?W('Escriba su mensaje antes de enviar.','Write your message before sending.','发送前请先写下您的留言。','보내기 전에 메시지를 입력하세요.','Napisz wiadomość przed wysłaniem.'):'',e=$('e-msj');
+    c.setAttribute('aria-invalid',m?'true':'false');e.textContent=m;e.hidden=!m;return!!m;
   }
-  const antes=e=>{const m=valida();if(m.length){e.preventDefault();e.stopImmediatePropagation();$(m[0]).focus();return true}return false};
-  $('f').addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid')==='true'||!$('avi').hidden)valida();pinta()});
+  const antes=e=>{if(valida()){e.preventDefault();e.stopImmediatePropagation();$('f-msj').focus();return true}return false};
+  $('f-msj').addEventListener('input',()=>{if(!$('e-msj').hidden)valida();pinta()});
   $('f').addEventListener('submit',e=>{e.preventDefault();valida()});
   $('env').addEventListener('click',e=>{if(e.target.closest('a'))antes(e)},true);
   $('emc').addEventListener('click',antes,true);
   const lbl=$('cop').textContent;
-  $('cop').onclick=async e=>{if(antes(e))return;const b=$('cop'),t=$('msj').textContent;let ok=true;
-    try{await navigator.clipboard.writeText(t)}catch(e){ok=false;const s=getSelection(),r=document.createRange();r.selectNodeContents($('msj'));s.removeAllRanges();s.addRange(r)}
+  $('cop').onclick=async e=>{if(antes(e))return;const b=$('cop'),t=lim($('f-msj').value);let ok=true;
+    try{await navigator.clipboard.writeText(t)}catch(e){ok=false;$('f-msj').select()}
     b.textContent=ok?W('Copiado','Copied','已复制','복사됨','Skopiowano'):W('Seleccionado, ahora cópielo','Selected, now copy it','已选中，请复制','선택됨, 이제 복사하세요','Zaznaczono, teraz skopiuj');setTimeout(()=>b.textContent=lbl,2200)};
 }
 const G={"o":[391.0,487.0,41.5],"m":[["am",300,214],["eu",510,74],["af",532,214],["as",722,150],["oc",826,318]]},[ox,oy,or]=G.o,RA=Math.PI/180;
