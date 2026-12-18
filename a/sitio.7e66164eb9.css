@@ -250,7 +250,10 @@ footer{background:var(--hondo)}
 footer .in{padding-block:clamp(52px,7vw,96px) 34px}
 .cie{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px 64px;padding-bottom:clamp(52px,7vw,96px)}
 .cie[hidden]{display:none}
-.cie h2{font-size:clamp(52px,8.4vw,124px);line-height:1;letter-spacing:-.03em}
+.cie .mar{display:block;width:min(100%,860px);height:auto;flex:1 1 420px;max-width:860px}
+.cie:not([hidden])+.pie>div:first-child{display:none}
+.esf text{font-family:var(--sans);font-weight:600;fill:#47575A;text-anchor:middle;dominant-baseline:central}.esf .nor{fill:#C8653A;font-weight:700}
+@media(max-width:1100px){.esf text{display:none}.agu .esf text{display:inline}}
 .via{display:grid;grid-template-columns:auto auto;gap:14px 28px;align-items:baseline}
 .via p{font-size:16px;color:#A9BEC1}
 .via a{display:inline-block;padding:5px 0;font:600 clamp(20px,1.9vw,27px)/1.25 var(--sans);font-variant-numeric:tabular-nums;text-decoration:none;background:linear-gradient(var(--vivo),var(--vivo)) 0 100%/0 3px no-repeat;transition:background-size .25s}
