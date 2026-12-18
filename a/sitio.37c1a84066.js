@@ -18,7 +18,7 @@ const rotmen=()=>men.textContent=cab.classList.contains('abre')?W('Cerrar','Clos
 const cierra=()=>{cab.classList.remove('abre');men.setAttribute('aria-expanded','false');document.documentElement.style.overflow='';rotmen()};
 function titulo(){
   if(aqui==='inicio')ajusta();
-  $('leg').textContent='© 2026 '+(['inicio','privacidad','terminos'].includes(aqui)?DATOS.sociedades.map(x=>[x.nombre,x.registro+' '+x.numero,x.calle,x.ciudad[ix()]].join(', ')).join('. '):'KABOSUR');
+  $('leg').textContent='© 2026 '+(['inicio','empresa','privacidad','terminos'].includes(aqui)?DATOS.sociedades.map(x=>[x.nombre,x.registro+' '+x.numero,x.calle,x.ciudad[ix()]].join(', ')).join('. '):'KABOSUR');
 }
 function destino(ini){
   const h=decodeURIComponent(location.hash.slice(1));if(!h)return;
