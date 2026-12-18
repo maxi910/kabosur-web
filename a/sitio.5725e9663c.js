@@ -1,6 +1,6 @@
 const DATOS={
   telefonos:["7365 5035 9 65+","886 275 575 84+"],   
-  correo:"moc.rusobak@adirp.m",
+  correo:"moc.rusobak@ofni",
   analitica:"G-QV5FXW404F",   
   sociedades:[
     {nombre:"KABOSUR SpA",registro:"RUT",numero:"78.579.715-9",calle:"San Sebastián 2750, oficina 603",ciudad:["Las Condes, Santiago, Chile","Las Condes, Santiago, Chile"]}
